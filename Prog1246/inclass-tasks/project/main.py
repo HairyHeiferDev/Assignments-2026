@@ -31,4 +31,31 @@ def format_records(sid,name,email,program):
     
     
 def parse_records(line):
-    sid = line[0:idlen]
+    sid = line[0:idlen].strip()
+    name = line[idlen:idlen + name_len].strip()
+    email = line[idlen + name_len: idlen + name_len + email_len].strip()
+    program = line[idlen + name_len + email_len].strip()
+    return sid, name, email, program
+
+
+def load_records():
+    try:
+        with open(STU_REC,"r") as f:
+            return[line.rstrip("\n") for line in f if  line.strip()]
+    except FileNotFoundError:
+        return[]
+    except OSError as e:
+        print("File Error:{e}")
+        return[]
+    
+
+def save_records(records):
+    try:
+        with open(STU_REC + ".tmp", "w") as f:
+            for r in records:
+                f.write(r+"/n")\
+        os.replace(STU_REC + " .tmp", STU_REC)
+        return True
+    except OSError as e:
+        print(f"Could not save file: {e}")
+        return False
